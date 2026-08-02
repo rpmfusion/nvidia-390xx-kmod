@@ -18,7 +18,7 @@ Name:          nvidia-390xx-kmod
 Epoch:         3
 Version:       390.157
 # Taken over by kmodtool
-Release:       25%{?dist}
+Release:       26%{?dist}
 Summary:       NVIDIA 390xx display driver kernel module
 Group:         System Environment/Kernel
 License:       Redistributable, no modification permitted
@@ -450,6 +450,9 @@ done
 
 
 %changelog
+* Sun Aug 02 2026 RPM Fusion Release Engineering <leigh123linux@rpmfusion.org> - 3:390.157-26
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
+
 * Sun May 10 2026 Nicolas Viéville <nicolas.vieville@uphf.fr> - 3:390.157-25
 - Rework and rename patch for kernel >= 6.19
 - Re-enable nvidia-390xx-kmod-0084-no-previous-prototype-in-nvlink_linux_c.patch
