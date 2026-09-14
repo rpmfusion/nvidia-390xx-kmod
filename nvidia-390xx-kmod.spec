@@ -120,6 +120,7 @@ Patch169: nvidia-390xx-kmod-0103-kernel-6.17-allow_to_pass_format_info_struct_in
 Patch170: nvidia-390xx-kmod-0104-kernel-6.19-global.patch
 Patch171: nvidia-390xx-kmod-0105-kernel-6.18-remove-flush_scheduled_work.patch
 Patch172: nvidia-390xx-kmod-0106-kernel-7.0-replace-screen_info-with-sysfb_primary_display-and-remove-return-code-of-signaling-functions.patch
+Patch173: nvidia-390xx-kmod-0107-adaptation-to-new-struct-drm_atomic_commit.patch
 
 # build system updates
 Patch30: use-kbuild-compiler.patch
@@ -255,6 +256,7 @@ tar --use-compress-program xz -xf %{_datadir}/%{name}-%{version}/%{name}-%{versi
 %patch -P 170 -p1 -b 170
 %patch -P 171 -p1 -b 171
 %patch -P 172 -p1 -b 172
+%patch -P 173 -p1 -b 173
 
 %ifarch armv7hl
 %patch -P 40 -p1 -b 40 -d kernel
