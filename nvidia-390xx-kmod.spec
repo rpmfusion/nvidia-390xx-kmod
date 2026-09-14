@@ -383,17 +383,23 @@ tar --use-compress-program xz -xf %{_datadir}/%{name}-%{version}/%{name}-%{versi
    %{__sed} -i  's/ < KERNEL_VERSION(6, 14, 0)/ < KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-drv.c
    %{__sed} -i  's/ >= KERNEL_VERSION(6, 15, 0)/ >= KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-connector.c
   %endif
-  %if %{kvr} == 611
-   #  Only apply to EL 9.7 point release
-   #   >  No changes currently needed for EL 9.7 point release
-  %endif
-  %if %{kvr} > 611
-   #  Apply to post EL 9.7 point release
+  %if %{kvr} >= 611
+   #  Apply to EL 9.7 point release and later
    %{__sed} -i  's/ >= KERNEL_VERSION(6, 17, 0)/ >= KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-drv.c
    %{__sed} -i  's/ >= KERNEL_VERSION(6, 17, 0)/ >= KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-fb.c
    %{__sed} -i  's/ >= KERNEL_VERSION(6, 17, 0)/ >= KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-fb.h
    %{__sed} -i  's/ >= KERNEL_VERSION(6, 18, 0)/ >= KERNEL_VERSION(5, 14, 0)/g' kernel/common/inc/nv-linux.h
    %{__sed} -i  's/ < KERNEL_VERSION(6, 18, 0)/ < KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-prime-fence.c
+  %endif
+  %if %{kvr} >= 687
+   #  Apply to EL 9.8 point release and later
+   %{__sed} -i  's/ >= KERNEL_VERSION(7, 0, 0)/ >= KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-dma-fence-helper.h
+   %{__sed} -i  's/ >= KERNEL_VERSION(6, 19, 0)/ >= KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-crtc.c
+   %{__sed} -i  's/ >= KERNEL_VERSION(6, 19, 0)/ >= KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-drv.c
+   %{__sed} -i  's/ >= KERNEL_VERSION(6, 19, 0)/ >= KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-modeset.c
+   %{__sed} -i  's/ < KERNEL_VERSION(6, 19, 0)/ < KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-modeset.c
+   %{__sed} -i  's/ < KERNEL_VERSION(6, 19, 0)/ < KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-helper.h
+   %{__sed} -i  's/ < KERNEL_VERSION(6, 19, 0)/ < KERNEL_VERSION(5, 14, 0)/g' kernel/nvidia-drm/nvidia-drm-helper.c
   %endif
  %endif
 %endif
