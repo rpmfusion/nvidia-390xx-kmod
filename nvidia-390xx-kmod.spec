@@ -18,7 +18,7 @@ Name:          nvidia-390xx-kmod
 Epoch:         3
 Version:       390.157
 # Taken over by kmodtool
-Release:       27%{?dist}
+Release:       28%{?dist}
 Summary:       NVIDIA 390xx display driver kernel module
 Group:         System Environment/Kernel
 License:       Redistributable, no modification permitted
@@ -475,6 +475,12 @@ done
 
 
 %changelog
+* Thu Nov 12 2026 Nicolas Viéville <nicolas.vieville@uphf.fr> - 3:390.157-28
+- Add patch for kernel >= 7.3.x - remove struct acpi_driver - RFBZ#7591
+  Adapted from Archlinux
+- Warning: removing old acpi functions impacts laptop hotkey handling but
+  doesn't affect any critical function of the driver.
+
 * Sun Sep 13 2026 Nicolas Viéville <nicolas.vieville@uphf.fr> - 3:390.157-27
 - Adaptation to new struct drm_atomic_commit
 - Add patch for kernel >= 7.2.x - remove strncpy kernel function - RFBZ#7541
