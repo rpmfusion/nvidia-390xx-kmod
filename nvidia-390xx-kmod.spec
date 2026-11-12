@@ -122,6 +122,7 @@ Patch171: nvidia-390xx-kmod-0105-kernel-6.18-remove-flush_scheduled_work.patch
 Patch172: nvidia-390xx-kmod-0106-kernel-7.0-replace-screen_info-with-sysfb_primary_display-and-remove-return-code-of-signaling-functions.patch
 Patch173: nvidia-390xx-kmod-0107-adaptation-to-new-struct-drm_atomic_commit.patch
 Patch174: nvidia-390xx-kmod-0108-kernel-7.2-remove-strncpy-kernel-function.patch
+Patch175: nvidia-390xx-kmod-0109-kernel-7.3-remove-struct-acpi_driver.patch
 
 # build system updates
 Patch30: use-kbuild-compiler.patch
@@ -259,6 +260,7 @@ tar --use-compress-program xz -xf %{_datadir}/%{name}-%{version}/%{name}-%{versi
 %patch -P 172 -p1 -b 172
 %patch -P 173 -p1 -b 173
 %patch -P 174 -p1 -b 174
+%patch -P 175 -p1 -b 175
 
 %ifarch armv7hl
 %patch -P 40 -p1 -b 40 -d kernel
